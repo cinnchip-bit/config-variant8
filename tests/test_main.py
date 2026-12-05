@@ -17,13 +17,13 @@ def test_number(text):
 
 
 def test_dictionary():
-    root = ET.fromstring(convert("{ _port : 8080; C : 1; }"))
+    root = et.fromstring(convert("{ _port : 8080; C : 1; }"))
     assert root.findtext("_port") == "8080"
     assert root.findtext("C") == "1"
 
 
 def test_nested_dictionary():
-    root = ET.fromstring(convert("{ server : { port : 8080; }; a : {}; }"))
+    root = et.fromstring(convert("{ server : { port : 8080; }; a : {}; }"))
     assert root.findtext("server/port") == "8080"
     assert root.find("a") is not None
     assert convert("{}") == "<config />"
@@ -31,7 +31,7 @@ def test_nested_dictionary():
 
 def test_comments():
     text = "{\n C comment\n =begin\n text\n =end\n port : 10;\n}"
-    assert ET.fromstring(convert(text)).findtext("port") == "10"
+    assert et.fromstring(convert(text)).findtext("port") == "10"
 
 
 def test_constant():
@@ -41,7 +41,7 @@ def test_constant():
 
 def test_dictionary_constant():
     text = "(def base { port : 10; }); { server : $(base); }"
-    assert ET.fromstring(convert(text)).findtext("server/port") == "10"
+    assert et.fromstring(convert(text)).findtext("server/port") == "10"
 
 
 @pytest.mark.parametrize(
@@ -90,7 +90,7 @@ def test_semantic_errors(text):
 )
 def test_examples(filename, path, expected):
     text = (EXAMPLES / filename).read_text(encoding="utf-8")
-    assert ET.fromstring(convert(text)).findtext(path) == expected
+    assert et.fromstring(convert(text)).findtext(path) == expected
 
 
 def test_cli_success(monkeypatch, capsys):

@@ -69,7 +69,7 @@ class ConfigTransformer(Transformer):
 def add_xml(parent, value):
     if isinstance(value, dict):
         for key, item in value.items():
-            element = ET.SubElement(parent, key)
+            element = et.SubElement(parent, key)
             add_xml(element, item)
     else:
         parent.text = str(value)
@@ -82,10 +82,10 @@ def convert(text):
         data = ConfigTransformer().transform(tree)
     except VisitError as error:
         raise ValueError(str(error.orig_exc)) from error
-    root = ET.Element(ROOT_NAME)
+    root = et.Element(ROOT_NAME)
     add_xml(root, data)
-    ET.indent(root, space="    ")
-    return ET.tostring(root, encoding="unicode")
+    et.indent(root, space="    ")
+    return et.tostring(root, encoding="unicode")
 
 
 def main():
