@@ -1,0 +1,23 @@
+start: declaration* value
+
+declaration: "(" "def" NAME value ")" ";"
+?value: NUMBER -> number
+      | dictionary
+      | expression
+
+dictionary: "{" pair* "}"
+pair: NAME ":" value ";"
+?expression: "$(" OP operand operand ")" -> expression
+           | "$(" NAME ")" -> reference
+?operand: value
+        | NAME -> reference
+
+OP.2: "+" | "-" | "*" | "/" | /min(?=\s+[^\s)])/
+NAME: /[_a-zA-Z]+/
+NUMBER: /[+-]?([1-9][0-9]*|0)(?![0-9a-zA-Z_])/
+LINE_COMMENT.3: /(?m:^[ \t]*C(?![ \t]*:)[ \t]+[^\n]*)/
+BLOCK_COMMENT: /=begin[\s\S]*?=end/
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
+%ignore /[ \t\f]+/
+%ignore /\r?\n/
