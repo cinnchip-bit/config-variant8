@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from lark.exceptions import LarkError
-git status
+
 from src.main import FAILURE, SUCCESS, convert, main
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
